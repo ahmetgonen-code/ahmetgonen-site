@@ -21,6 +21,7 @@
       --border: rgba(228, 215, 188, 0.14);
       --btn-text: #0a0a0c;
     }
+
     :root[data-theme="light"] {
       --bg: #f7f4ee;
       --surface: #ffffff;
@@ -32,6 +33,7 @@
       --border: rgba(22, 22, 24, 0.12);
       --btn-text: #f7f4ee;
     }
+
     html { scroll-behavior: smooth; }
     body {
       background-color: var(--bg);
@@ -44,12 +46,14 @@
     .text-muted { color: var(--text-muted); }
     .bg-surface { background-color: var(--surface); }
     .hairline { border-color: var(--border); }
+
     .btn-primary {
       background-color: var(--accent);
       color: var(--btn-text);
       transition: opacity 0.2s ease, transform 0.15s ease;
     }
     .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+
     .btn-outline {
       border: 1px solid var(--border);
       color: var(--text);
@@ -59,10 +63,18 @@
       background-color: var(--accent-soft);
       border-color: var(--accent);
     }
-    .lang-btn.active {
-      background-color: var(--accent);
-      border-color: var(--accent);
+
+    .lang-btn {
+      opacity: 0.55;
+      transition: opacity 0.2s ease, background-color 0.2s ease;
     }
+    .lang-btn:hover { opacity: 0.9; }
+    .lang-btn.active {
+      opacity: 1;
+      background-color: var(--accent-soft);
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
     .card-hover {
       transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
@@ -74,48 +86,509 @@
   </style>
 </head>
 <body class="antialiased selection:bg-[#e4d7bc]/30">
+
+  <!-- Üst Menü (Header) -->
   <header class="sticky top-0 z-40 backdrop-blur-md border-b hairline" style="background-color: color-mix(in srgb, var(--bg) 88%, transparent);">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-3 shrink-0">
         <span class="w-8 h-8 border hairline flex items-center justify-center font-serif-display text-sm tracking-wider text-accent">AG</span>
         <span class="font-serif-display text-lg tracking-wide">Ahmet Gönen</span>
       </a>
+
       <nav class="hidden md:flex items-center gap-6 text-xs uppercase tracking-[0.18em] text-muted">
         <a href="#corporate" id="nav-corporate" class="hover:text-accent transition-colors">Kurumsal</a>
-        <a href="#tech" id="nav-tech" class="hover:text-accent transition-colors">Teknoloji & Medya</a>
+        <a href="#tech" id="nav-tech" class="hover:text-accent transition-colors">Teknoloji &amp; Medya</a>
         <a href="#articles" id="nav-articles" class="hover:text-accent transition-colors">Makaleler</a>
         <a href="#videos" id="nav-videos" class="hover:text-accent transition-colors">Videolar</a>
         <a href="#contact" id="nav-contact" class="hover:text-accent transition-colors">İletişim</a>
       </nav>
+
       <div class="flex items-center gap-2">
+        <!-- SVG Bayraklı Dil Seçici (Her cihazda çalışır) -->
         <div class="flex items-center border hairline rounded overflow-hidden" role="group" aria-label="Dil Seçimi">
-          <button type="button" onclick="setLang('tr')" data-lang="tr" title="Türkçe" aria-label="Türkçe" class="lang-btn active px-2.5 py-1.5 flex items-center justify-center transition-colors hover:bg-white/10">
-            <img src="https://flagcdn.com/w40/tr.png" alt="TR" class="w-5 h-3.5 object-cover rounded-sm">
+          <!-- Türkiye Bayrağı -->
+          <button type="button" onclick="setLang('tr')" data-lang="tr" title="Türkçe" aria-label="Türkçe" class="lang-btn active px-2.5 py-2 flex items-center justify-center">
+            <svg width="20" height="14" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" class="rounded-[2px]">
+              <rect width="30" height="20" fill="#E30A17"/>
+              <circle cx="11.5" cy="10" r="5" fill="#fff"/>
+              <circle cx="12.8" cy="10" r="4" fill="#E30A17"/>
+              <polygon points="16.2,10 18.8,10.8 17.2,8.6 17.2,11.4 18.8,9.2" fill="#fff"/>
+            </svg>
           </button>
-          <button type="button" onclick="setLang('en')" data-lang="en" title="English" aria-label="English" class="lang-btn px-2.5 py-1.5 border-l hairline flex items-center justify-center transition-colors hover:bg-white/10">
-            <img src="https://flagcdn.com/w40/gb.png" alt="EN" class="w-5 h-3.5 object-cover rounded-sm">
+          <!-- İngiltere / Birleşik Krallık Bayrağı -->
+          <button type="button" onclick="setLang('en')" data-lang="en" title="English" aria-label="English" class="lang-btn px-2.5 py-2 border-l hairline flex items-center justify-center">
+            <svg width="20" height="14" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" class="rounded-[2px]">
+              <clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
+              <clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
+              <g clip-path="url(#s)">
+                <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+                <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/>
+                <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+                <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+              </g>
+            </svg>
           </button>
-          <button type="button" onclick="setLang('zh')" data-lang="zh" title="中文" aria-label="中文" class="lang-btn px-2.5 py-1.5 border-l hairline flex items-center justify-center transition-colors hover:bg-white/10">
-            <img src="https://flagcdn.com/w40/cn.png" alt="中文" class="w-5 h-3.5 object-cover rounded-sm">
+          <!-- Çin Bayrağı -->
+          <button type="button" onclick="setLang('zh')" data-lang="zh" title="中文" aria-label="中文" class="lang-btn px-2.5 py-2 border-l hairline flex items-center justify-center">
+            <svg width="20" height="14" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" class="rounded-[2px]">
+              <rect width="30" height="20" fill="#DE2910"/>
+              <polygon points="5,2.5 5.9,5.3 8.8,5.3 6.5,7 7.4,9.8 5,8.1 2.6,9.8 3.5,7 1.2,5.3 4.1,5.3" fill="#FFDE00"/>
+              <circle cx="10.2" cy="2.6" r="0.8" fill="#FFDE00"/>
+              <circle cx="12" cy="4.4" r="0.8" fill="#FFDE00"/>
+              <circle cx="12" cy="7.2" r="0.8" fill="#FFDE00"/>
+              <circle cx="10.2" cy="9.1" r="0.8" fill="#FFDE00"/>
+            </svg>
           </button>
         </div>
+
+        <!-- Tema Değiştirici -->
         <button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Temayı değiştir" class="w-9 h-9 border hairline rounded flex items-center justify-center text-accent hover:bg-surface transition-colors">
           <span id="theme-icon" class="text-sm">☀</span>
         </button>
       </div>
     </div>
   </header>
-  <!-- Rest of the full page content from the local working file is included here -->
+
   <main id="top">
-    <!-- Full hero, corporate, tech, articles, videos, contact sections + complete script with setLang, ARTICLES, I18N etc. -->
+    <!-- HERO -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-16 sm:pt-24 sm:pb-24 border-b hairline">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Sol Taraf: Metin ve Aksiyonlar -->
+        <div class="lg:col-span-7">
+          <p id="hero-kicker" class="text-xs uppercase tracking-[0.26em] text-accent mb-5">
+            DİJİTAL KARTVİZİT
+          </p>
+          <h1 class="font-serif-display font-medium leading-[1.06] tracking-tight mb-6" style="font-size: clamp(2.8rem, 5.5vw, 4.5rem);">
+            Ahmet Gönen
+          </h1>
+          <p id="hero-subtitle" class="text-base sm:text-lg text-muted leading-relaxed max-w-xl mb-10">
+            12 yıllık cam sektörü kalite kontrol prosesi, öncesinde 4 yıllık bankacılık sektörü gayrimenkul değerleme deneyimi ve son 3 yıldır endüstriyel yapay zekâ ile medya çalışmaları.
+          </p>
+
+          <!-- 4 Ana Aksiyon -->
+          <div class="flex flex-wrap gap-3">
+            <a id="cta-linkedin" href="https://www.linkedin.com/in/ahmet-g%C3%B6nen-1a188126g" target="_blank" rel="noopener noreferrer" class="btn-primary px-6 py-3.5 text-xs uppercase tracking-[0.16em] font-semibold rounded inline-flex items-center justify-center">
+              LİNKEDİN'DE BAĞLAN
+            </a>
+            <a id="cta-contact" href="#contact" class="btn-outline px-6 py-3.5 text-xs uppercase tracking-[0.16em] font-medium rounded inline-flex items-center justify-center">
+              İLETİŞİME GEÇ
+            </a>
+            <a id="cta-article" href="#articles" class="btn-outline px-6 py-3.5 text-xs uppercase tracking-[0.16em] font-medium rounded inline-flex items-center justify-center">
+              SON MAKALEYİ OKU
+            </a>
+            <a id="cta-video" href="#videos" class="btn-outline px-6 py-3.5 text-xs uppercase tracking-[0.16em] font-medium rounded inline-flex items-center justify-center">
+              AYLIK VİDEO MESAJI
+            </a>
+          </div>
+        </div>
+
+        <!-- Sağ Taraf: Banner Görseli -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-md aspect-[4/5] rounded-2xl overflow-hidden border hairline shadow-2xl bg-surface">
+            <img src="ahmet g.jpeg" alt="Ahmet Gönen" class="w-full h-full object-cover object-[78%_center] hover:scale-[1.02] transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c]/40 via-transparent to-transparent pointer-events-none"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rakamlarla Özet -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 pt-12 border-t hairline">
+        <div>
+          <div class="font-serif-display text-3xl sm:text-4xl text-accent">12+</div>
+          <div id="stat-1" class="text-xs uppercase tracking-[0.14em] text-muted mt-1">Yıl Kalite Kontrol</div>
+        </div>
+        <div>
+          <div class="font-serif-display text-3xl sm:text-4xl text-accent">4</div>
+          <div id="stat-2" class="text-xs uppercase tracking-[0.14em] text-muted mt-1">Yıl Bankacılık Değerleme</div>
+        </div>
+        <div>
+          <div class="font-serif-display text-3xl sm:text-4xl text-accent">3+</div>
+          <div id="stat-3" class="text-xs uppercase tracking-[0.14em] text-muted mt-1">Yıl Endüstriyel AI</div>
+        </div>
+        <div>
+          <div class="font-serif-display text-3xl sm:text-4xl text-accent">3</div>
+          <div id="stat-4" class="text-xs uppercase tracking-[0.14em] text-muted mt-1">Dil (TR · EN · 中文)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KURUMSAL -->
+    <section id="corporate" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 border-b hairline">
+      <p id="corp-kicker" class="text-xs uppercase tracking-[0.24em] text-accent mb-3">Saha &amp; Kurumsal</p>
+      <h2 id="corp-title" class="font-serif-display text-3xl sm:text-4xl mb-10">Profesyonel Geçmiş</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-surface border hairline p-7 rounded-xl">
+          <p class="text-xs uppercase tracking-[0.18em] text-accent mb-2">2015 – Günümüz</p>
+          <h3 id="corp-1-title" class="font-serif-display text-2xl mb-3">Endüstriyel Kalite Kontrol Prosesi</h3>
+          <p id="corp-1-desc" class="text-sm text-muted leading-relaxed">
+            Üretim hattında proses kontrol, boyutsal ölçüm analizi, hata önleme disiplini ve veri odaklı kalite iyileştirme süreçlerinde 12 yıllık kesintisiz saha deneyimi.
+          </p>
+        </div>
+        <div class="bg-surface border hairline p-7 rounded-xl">
+          <p class="text-xs uppercase tracking-[0.18em] text-accent mb-2">Önceki Deneyim · 4 Yıl</p>
+          <h3 id="corp-2-title" class="font-serif-display text-2xl mb-3">Bankacılık &amp; Gayrimenkul Değerleme</h3>
+          <p id="corp-2-desc" class="text-sm text-muted leading-relaxed">
+            Finans ve bankacılık sektöründe 4 yıl boyunca gayrimenkul değerleme, risk analizi ve raporlama süreçlerinde uzmanlık.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEKNOLOJİ & MEDYA -->
+    <section id="tech" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 border-b hairline">
+      <p id="tech-kicker" class="text-xs uppercase tracking-[0.24em] text-accent mb-3">İnovasyon &amp; Üretim</p>
+      <h2 id="tech-title" class="font-serif-display text-3xl sm:text-4xl mb-10">Teknoloji &amp; Medya</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-surface border hairline p-7 rounded-xl">
+          <h3 id="tech-1-title" class="font-serif-display text-2xl mb-3">Endüstriyel Yapay Zekâ</h3>
+          <p id="tech-1-desc" class="text-sm text-muted leading-relaxed">
+            Son 3 yıldır üretim ve analiz süreçlerinde yapay zekâ destekli karar sistemleri, otomasyon ve prompt mühendisliği çalışmaları.
+          </p>
+        </div>
+        <div class="bg-surface border hairline p-7 rounded-xl">
+          <h3 id="tech-2-title" class="font-serif-display text-2xl mb-3">Yazılım &amp; Dijital Araçlar</h3>
+          <p id="tech-2-desc" class="text-sm text-muted leading-relaxed">
+            Python, HTML, Android geliştirme ve hızlı prototipleme (vibe coding) ile saha odaklı mikro çözümler.
+          </p>
+        </div>
+        <div class="bg-surface border hairline p-7 rounded-xl">
+          <h3 id="tech-3-title" class="font-serif-display text-2xl mb-3">Dijital Medya &amp; İçerik</h3>
+          <p id="tech-3-desc" class="text-sm text-muted leading-relaxed">
+            Çok dilli yayınlar, video içerik üretimi ve yapay zekâ destekli ses/görsel medya projeleri.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAKALELER -->
+    <section id="articles" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 border-b hairline">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p id="articles-kicker" class="text-xs uppercase tracking-[0.24em] text-accent mb-3">Haftalık Yayınlar</p>
+          <h2 id="articles-title" class="font-serif-display text-3xl sm:text-4xl">Makaleler</h2>
+        </div>
+      </div>
+      <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- VİDEOLAR -->
+    <section id="videos" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 border-b hairline">
+      <p id="videos-kicker" class="text-xs uppercase tracking-[0.24em] text-accent mb-3">Aylık Notlar</p>
+      <h2 id="videos-title" class="font-serif-display text-3xl sm:text-4xl mb-6">Videolar</h2>
+      <div class="bg-surface border hairline p-8 rounded-xl text-center">
+        <p id="videos-empty" class="text-sm text-muted">
+          Aylık video mesajlar yakında bu bölümde yayınlanacaktır.
+        </p>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section id="contact" class="max-w-6xl mx-auto px-5 sm:px-8 py-20">
+      <p id="contact-kicker" class="text-xs uppercase tracking-[0.24em] text-accent mb-3">Doğrudan Bağlantı</p>
+      <h2 id="contact-title" class="font-serif-display text-3xl sm:text-4xl mb-6">Konuşalım &amp; Bağlantıda Kalalım</h2>
+      <p id="contact-desc" class="text-sm text-muted max-w-xl mb-8 leading-relaxed">
+        LinkedIn üzerinden bağlantı kurabilir veya doğrudan e-posta göndererek projeler, danışmanlık ve iş birlikleri hakkında iletişime geçebilirsiniz.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a id="contact-linkedin-btn" href="https://www.linkedin.com/in/ahmet-g%C3%B6nen-1a188126g" target="_blank" rel="noopener noreferrer" class="btn-primary px-6 py-3.5 text-xs uppercase tracking-[0.16em] font-semibold rounded">
+          LinkedIn'de Bağlan
+        </a>
+        <a id="contact-email-btn" href="mailto:gonenahmt@gmail.com" class="btn-outline px-6 py-3.5 text-xs uppercase tracking-[0.16em] font-medium rounded">
+          E-posta Gönder
+        </a>
+      </div>
+    </section>
   </main>
+
   <footer class="border-t hairline py-8 text-center text-xs text-muted">
     © 2026 Ahmet Gönen
   </footer>
+
+  <!-- Makale Okuma Modal -->
+  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onclick="if(event.target===this) closeModal()">
+    <div class="bg-surface border hairline max-w-2xl w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 sm:p-10 relative">
+      <button onclick="closeModal()" aria-label="Kapat" class="absolute top-5 right-5 w-9 h-9 border hairline rounded-full flex items-center justify-center text-muted hover:text-accent">✕</button>
+      <div id="modal-meta" class="text-xs uppercase tracking-[0.2em] text-accent mb-3"></div>
+      <h3 id="modal-title" class="font-serif-display text-3xl sm:text-4xl mb-6 leading-tight"></h3>
+      <div id="modal-body" class="text-sm sm:text-base text-muted leading-relaxed space-y-4"></div>
+    </div>
+  </div>
+
   <script>
-    // Complete working JavaScript from the local file
-    function setLang(lang) { /* full implementation */ }
-    // ... all other functions
+    const UI = {
+      tr: {
+        navCorporate: "Kurumsal",
+        navTech: "Teknoloji & Medya",
+        navArticles: "Makaleler",
+        navVideos: "Videolar",
+        navContact: "İletişim",
+        heroKicker: "DİJİTAL KARTVİZİT",
+        heroSubtitle: "12 yıllık cam sektörü kalite kontrol prosesi, öncesinde 4 yıllık bankacılık sektörü gayrimenkul değerleme deneyimi ve son 3 yıldır endüstriyel yapay zekâ ile medya çalışmaları.",
+        ctaLinkedin: "LİNKEDİN'DE BAĞLAN",
+        ctaContact: "İLETİŞİME GEÇ",
+        ctaArticle: "SON MAKALEYİ OKU",
+        ctaVideo: "AYLIK VİDEO MESAJI",
+        stat1: "Yıl Kalite Kontrol",
+        stat2: "Yıl Bankacılık Değerleme",
+        stat3: "Yıl Endüstriyel AI",
+        stat4: "Dil (TR · EN · 中文)",
+        corpKicker: "Saha & Kurumsal",
+        corpTitle: "Profesyonel Geçmiş",
+        corp1Title: "Endüstriyel Kalite Kontrol Prosesi",
+        corp1Desc: "Üretim hattında proses kontrol, boyutsal ölçüm analizi, hata önleme disiplini ve veri odaklı kalite iyileştirme süreçlerinde 12 yıllık kesintisiz saha deneyimi.",
+        corp2Title: "Bankacılık & Gayrimenkul Değerleme",
+        corp2Desc: "Finans ve bankacılık sektöründe 4 yıl boyunca gayrimenkul değerleme, risk analizi ve raporlama süreçlerinde uzmanlık.",
+        techKicker: "İnovasyon & Üretim",
+        techTitle: "Teknoloji & Medya",
+        tech1Title: "Endüstriyel Yapay Zekâ",
+        tech1Desc: "Son 3 yıldır üretim ve analiz süreçlerinde yapay zekâ destekli karar sistemleri, otomasyon ve prompt mühendisliği çalışmaları.",
+        tech2Title: "Yazılım & Dijital Araçlar",
+        tech2Desc: "Python, HTML, Android geliştirme ve hızlı prototipleme (vibe coding) ile saha odaklı mikro çözümler.",
+        tech3Title: "Dijital Medya & İçerik",
+        tech3Desc: "Çok dilli yayınlar, video içerik üretimi ve yapay zekâ destekli ses/görsel medya projeleri.",
+        articlesKicker: "Haftalık Yayınlar",
+        articlesTitle: "Makaleler",
+        readMore: "Devamını Oku →",
+        videosKicker: "Aylık Notlar",
+        videosTitle: "Videolar",
+        videosEmpty: "Aylık video mesajlar yakında bu bölümde yayınlanacaktır.",
+        contactKicker: "Doğrudan Bağlantı",
+        contactTitle: "Konuşalım & Bağlantıda Kalalım",
+        contactDesc: "LinkedIn üzerinden bağlantı kurabilir veya doğrudan e-posta göndererek projeler, danışmanlık ve iş birlikleri hakkında iletişime geçebilirsiniz.",
+        contactLinkedinBtn: "LinkedIn'de Bağlan",
+        contactEmailBtn: "E-posta Gönder"
+      },
+      en: {
+        navCorporate: "Corporate",
+        navTech: "Tech & Media",
+        navArticles: "Articles",
+        navVideos: "Videos",
+        navContact: "Contact",
+        heroKicker: "DIGITAL BUSINESS CARD",
+        heroSubtitle: "12 years in glass sector quality control processes, preceded by 4 years in banking real estate valuation, and 3 years of industrial AI and media work.",
+        ctaLinkedin: "CONNECT ON LINKEDIN",
+        ctaContact: "GET IN TOUCH",
+        ctaArticle: "READ LATEST ARTICLE",
+        ctaVideo: "MONTHLY VIDEO",
+        stat1: "Years Quality Control",
+        stat2: "Years Banking Valuation",
+        stat3: "Years Industrial AI",
+        stat4: "Languages (TR · EN · 中文)",
+        corpKicker: "Field & Corporate",
+        corpTitle: "Professional Background",
+        corp1Title: "Industrial Quality Control Process",
+        corp1Desc: "12 years of continuous field experience in production-line process control, dimensional analysis, defect prevention, and data-driven quality improvement.",
+        corp2Title: "Banking & Real Estate Valuation",
+        corp2Desc: "4 years of specialization in real estate valuation, risk analysis, and reporting within the banking and finance sector.",
+        techKicker: "Innovation & Production",
+        techTitle: "Tech & Media",
+        tech1Title: "Industrial Artificial Intelligence",
+        tech1Desc: "3 years building AI-assisted decision support systems, automation workflows, and prompt engineering for industry.",
+        tech2Title: "Software & Digital Tools",
+        tech2Desc: "Python, HTML, Android development, and rapid prototyping (vibe coding) for practical field micro-tools.",
+        tech3Title: "Digital Media & Content",
+        tech3Desc: "Multilingual publishing, video production, and AI-assisted audio/visual media projects.",
+        articlesKicker: "Weekly Publications",
+        articlesTitle: "Articles",
+        readMore: "Read More →",
+        videosKicker: "Monthly Notes",
+        videosTitle: "Videos",
+        videosEmpty: "Monthly video messages will be published here soon.",
+        contactKicker: "Direct Connection",
+        contactTitle: "Let's Talk & Stay Connected",
+        contactDesc: "Connect on LinkedIn or send an email directly to discuss projects, consulting, and collaborations.",
+        contactLinkedinBtn: "Connect on LinkedIn",
+        contactEmailBtn: "Send Email"
+      },
+      zh: {
+        navCorporate: "职业履历",
+        navTech: "技术与媒体",
+        navArticles: "文章",
+        navVideos: "视频",
+        navContact: "联系",
+        heroKicker: "数字名片",
+        heroSubtitle: "拥有12年玻璃行业质量控制流程经验，此前从事4年银行业房地产评估工作，近3年专注于工业人工智能与媒体创作。",
+        ctaLinkedin: "在 LINKEDIN 联系",
+        ctaContact: "取得联系",
+        ctaArticle: "阅读最新文章",
+        ctaVideo: "月度视频",
+        stat1: "年质量控制经验",
+        stat2: "年银行评估经验",
+        stat3: "年工业AI实践",
+        stat4: "种语言 (TR · EN · 中文)",
+        corpKicker: "一线与职业",
+        corpTitle: "专业背景",
+        corp1Title: "工业质量控制流程",
+        corp1Desc: "在生产线工艺控制、尺寸测量分析、缺陷预防与数据驱动质量改进领域拥有12年持续一线经验。",
+        corp2Title: "银行业与房地产评估",
+        corp2Desc: "在银行与金融行业拥有4年房地产评估、风险分析与报告编制专业经验。",
+        techKicker: "创新与创作",
+        techTitle: "技术与媒体",
+        tech1Title: "工业人工智能",
+        tech1Desc: "近3年专注于工业场景下的AI辅助决策系统、自动化流程与提示词工程。",
+        tech2Title: "软件与数字工具",
+        tech2Desc: "运用 Python、HTML、Android 开发与快速原型设计打造实用一线工具。",
+        tech3Title: "数字媒体与内容",
+        tech3Desc: "多语言内容发布、视频制作以及AI辅助音视频媒体项目。",
+        articlesKicker: "每周发布",
+        articlesTitle: "文章",
+        readMore: "阅读全文 →",
+        videosKicker: "月度笔记",
+        videosTitle: "视频",
+        videosEmpty: "月度视频消息即将在本栏目发布。",
+        contactKicker: "直接联系",
+        contactTitle: "保持联系与交流",
+        contactDesc: "您可以通过 LinkedIn 建立联系，或直接发送电子邮件洽谈项目、咨询与合作。",
+        contactLinkedinBtn: "在 LinkedIn 联系",
+        contactEmailBtn: "发送电子邮件"
+      }
+    };
+
+    const ARTICLES = [
+      {
+        date: "2026-12-20",
+        tag: { tr: "Endüstriyel AI", en: "Industrial AI", zh: "工业人工智能" },
+        title: {
+          tr: "Buhardan Yapay Zekâya: Endüstride Hızlanan Döngü",
+          en: "From Steam to AI: The Accelerating Cycle in Industry",
+          zh: "从蒸汽到人工智能：工业界加速演进的周期"
+        },
+        excerpt: {
+          tr: "Her endüstriyel devrim bir öncekine göre daha hızlı geldi ve insanın yükünü hafifletti. Şimdi sırada, karar alma mekanizmalarımızı güçlendiren yapay zekâ var.",
+          en: "Every industrial revolution arrived faster than the last and lightened human labor. Now, it is artificial intelligence's turn to strengthen our decision-making.",
+          zh: "每一次工业革命都比上一次来得更快，并减轻了人类的负担。如今，轮到人工智能来强化我们的决策能力。"
+        },
+        body: {
+          tr: "İnsanlık tarihinin üretim serüvenine baktığımızda en çarpıcı gerçek, değişimin kendisi değil, değişimin hızıdır. Birinci Endüstri Devrimi buhar gücüyle kas gücümüzün yerini aldığında, makinelerin hayatımıza girmesi ve fabrikaların standarda oturması on yıllar sürdü. İlk kez insan ve hayvan gücünün sınırlarını aştık; üretim atölyelerden çıkıp ölçeklenebilir bir düzene geçti. Bu süreç zordu ama işleri temelinden kolaylaştırdı ve bir sonraki sıçramanın zeminini çok daha hızlı hazırladı.\n\nİkinci Endüstri Devrimi elektrik ve seri üretim hatlarıyla geldiğinde geçiş süresi belirgin şekilde kısaldı. Bant sistemi sayesinde daha önce haftalar süren işler saatlere indi, maliyetler düştü ve kalite daha tutarlı hâle geldi. Ardından gelen Üçüncü Devrim, yani bilgisayarlar ve otomasyon, tekrar eden fiziksel ve hesaplama işlerini makinelerden ziyade yazılımlara devretti. Dikkat edin: Her bir aşama yalnızca işi kolaylaştırmakla kalmadı, aynı zamanda bir sonraki devrimin kapısını bir öncekinden çok daha erken açtı.\n\nBunun temel nedeni birikimli ilerlemedir. Buhar makinesi elektriğin, elektrik otomasyonun, otomasyon ise veri çağının altyapısını kurdu. Bugün veri üretmek, saklamak ve işlemek artık devasa yatırımlar değil, günlük operasyonun doğal bir parçası. Geçmişte nesiller boyu süren dönüşümlerin artık birkaç yıl içine sığmasının sebebi de tam olarak bu birikimdir; elimizdeki araçlar her yeni araç için bir kaldıraç görevi görüyor.\n\nBugün endüstride konuştuğumuz yapay zekâ, bu hızlanan döngünün en güncel ve en etkili halkası. Önceki devrimler ağırlıklı olarak kas gücümüzü ve tekrar eden işlemlerimizi kolaylaştırmıştı; yapay zekâ ise doğrudan analiz ve karar alma süreçlerimizi destekliyor. Makinelerdeki olağan dışı durumları arıza oluşmadan fark etmek, hatlardaki gizli darboğazları veriler üzerinden okumak ve kaynak planlamasını anlık verilere göre optimize etmek artık çok daha erişilebilir. Üstelik bu teknoloji, doğru kurgulandığında insanın yerini almak yerine sahadaki deneyimli çalışanın önünü açan güçlü bir yardımcıya dönüşüyor.\n\nSonuç olarak endüstriyel rekabet artık yalnızca daha büyük fabrikalara veya daha hızlı makinelere sahip olmakla ölçülmüyor. Asıl farkı, bu hızlanan döngüyü okuyup yapay zekâyı günlük iş akışlarına sade ve verimli biçimde entegre edebilenler yaratacak. Geçmişte buhara, elektriğe ve otomasyona direnenler geride kaldı; bugün ise veriyi doğru okuyan ve yapay zekâyla birlikte çalışmayı öğrenenler bir sonraki standardı belirliyor. Değişim her zamankinden hızlı geliyor ve biz artık izleyen değil, bu dönüşüme yön veren tarafta olmak zorundayız.",
+          en: "When we look at the history of production, the most striking truth is not change itself, but the speed of change. When the First Industrial Revolution replaced muscle power with steam, it took decades for machines to become standard in factories. For the first time, we broke past the limits of human and animal labor, moving production from small workshops into scalable systems. The transition was demanding, yet it fundamentally eased the workload and laid the groundwork for the next leap much faster.\n\nWhen the Second Industrial Revolution arrived with electricity and assembly lines, the transition window shortened noticeably. Tasks that once took weeks were reduced to hours, costs dropped, and consistency improved. Then came the Third Revolution—computers and automation—shifting repetitive physical and computational work to software. Notice the pattern: each stage not only made work easier, it also opened the door to the next revolution far earlier than the one before.\n\nThe reason behind this is cumulative progress. Steam built the foundation for electricity, electricity for automation, and automation for the data era. Today, generating, storing, and processing data is no longer a massive barrier, but a natural part of daily operations. That accumulation is precisely why transformations that once spanned generations now fit into just a few years; every tool we build acts as a lever for the next.\n\nThe artificial intelligence we discuss in industry today is the latest and most impactful link in this accelerating cycle. Previous revolutions mostly eased physical effort and repetitive tasks; AI directly supports our analysis and decision-making. Detecting machine anomalies before breakdowns occur, spotting hidden bottlenecks through data, and optimizing resource planning in real time have become far more accessible. When structured well, AI does not replace people—it becomes a capable assistant that amplifies experienced teams on the floor.\n\nUltimately, industrial competitiveness is no longer measured solely by larger factories or faster machines. The real edge will belong to those who read this accelerating cycle and integrate AI into daily workflows simply and effectively. In the past, those who resisted steam, electricity, and automation fell behind; today, those who read data accurately and learn to work alongside AI are setting the next standard. Change is arriving faster than ever, and we must be on the side that shapes it rather than merely watching.",
+          zh: "回顾人类生产史，最引人注目的事实并非变化本身，而是变化的速度。当第一次工业革命用蒸汽取代人力时，机器走进工厂并形成标准花了数十年时间。我们首次突破了人力和畜力的极限，使生产从小作坊走向规模化。这一过程虽然艰难，却从根本上减轻了工作负担，也为下一次飞跃更快地铺平了道路。\n\n当第二次工业革命伴随着电力和流水线到来时，过渡周期明显缩短。过去需要数周的工作被压缩到几个小时，成本下降，质量也更加稳定。随后到来的第三次工业革命——计算机与自动化——将重复性的体力劳动和计算工作交给了软件。可以看出，每一个阶段不仅让工作变得更轻松，也比上一阶段更早地推开了下一场革命的大门。\n\n这背后的核心原因在于累积式进步。蒸汽为电力奠定了基础，电力成就了自动化，而自动化开启了数据时代。如今，生成、存储和处理数据不再是高不可攀的门槛，而是日常运营的自然组成部分。正是这种积累，让过去跨越数代人的转型如今压缩在短短几年内完成；我们创造的每一种工具，都成为下一个工具的杠杆。\n\n今天我们在工业界谈论的人工智能，正是这一加速周期中最新且最具影响力的环节。以往的革命主要减轻了体力劳动和重复性操作，而人工智能则直接赋能我们的分析与决策过程。在故障发生前识别设备异常、通过数据发现隐藏的流程瓶颈、以及基于实时信息优化资源配置，如今都变得触手可及。只要架构得当，人工智能不会取代人类，而是成为放大一线经验的得力助手。\n\n归根结底，工业竞争力已不再仅仅取决于更大的工厂或更快的机器。真正的优势属于那些能够看懂这一加速周期，并将人工智能简洁高效地融入日常工作流程的人。过去，抗拒蒸汽、电力和自动化的人落在了后面；今天，能够准确解读数据并学会与人工智能协同工作的人，正在制定下一个行业标准。变化比以往任何时候都来得更快，我们必须站在塑造变革的一方，而不是旁观者。"
+        }
+      },
+      {
+        date: "2026-12-18",
+        tag: { tr: "Kalite Kontrol", en: "Quality Control", zh: "质量控制" },
+        title: {
+          tr: "Üretim Hattında Hata Önleme: Ölçümden Karar Destek Sistemlerine",
+          en: "Defect Prevention on the Line: From Measurement to Decision Support",
+          zh: "产线缺陷预防：从精密测量到智能决策支持"
+        },
+        excerpt: {
+          tr: "Cam ambalaj üretiminde 12 yıllık saha tecrübesiyle veri okuma disiplininin kalite maliyetlerine etkisi.",
+          en: "How disciplined data reading impacts quality costs, drawn from 12 years in glass packaging.",
+          zh: "基于12年玻璃包装行业一线经验，探讨数据解读纪律如何降低质量成本。"
+        },
+        body: {
+          tr: "Kalite kontrol sadece hatalı ürünü ayırmak değildir; hatanın tekrar etmesini önleyecek sinyali erken yakalamaktır.\n\n12 yıllık saha pratiğinde en büyük verimlilik artışı, ölçüm verilerini yapay zekâ destekli raporlama ve hızlı geri bildirim döngüleriyle birleştirdiğimizde ortaya çıkıyor.",
+          en: "Quality control is not just sorting out defective units; it is catching the signal early enough to prevent recurrence.\n\nAcross 12 years on the production floor, the biggest efficiency leap comes when measurement data is paired with AI-assisted reporting and fast feedback loops.",
+          zh: "质量控制不只是剔除不良品，更是提前捕捉异常信号以防止问题复发。\n\n在12年的现场实践中，将测量数据与AI辅助报告及快速反馈闭环相结合，带来了最大的效率跃升。"
+        }
+      }
+    ];
+
+    let currentLang = 'tr';
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const t = UI[lang];
+
+      document.getElementById('nav-corporate').textContent = t.navCorporate;
+      document.getElementById('nav-tech').textContent = t.navTech;
+      document.getElementById('nav-articles').textContent = t.navArticles;
+      document.getElementById('nav-videos').textContent = t.navVideos;
+      document.getElementById('nav-contact').textContent = t.navContact;
+
+      document.getElementById('hero-kicker').textContent = t.heroKicker;
+      document.getElementById('hero-subtitle').textContent = t.heroSubtitle;
+      document.getElementById('cta-linkedin').textContent = t.ctaLinkedin;
+      document.getElementById('cta-contact').textContent = t.ctaContact;
+      document.getElementById('cta-article').textContent = t.ctaArticle;
+      document.getElementById('cta-video').textContent = t.ctaVideo;
+
+      document.getElementById('stat-1').textContent = t.stat1;
+      document.getElementById('stat-2').textContent = t.stat2;
+      document.getElementById('stat-3').textContent = t.stat3;
+      document.getElementById('stat-4').textContent = t.stat4;
+
+      document.getElementById('corp-kicker').textContent = t.corpKicker;
+      document.getElementById('corp-title').textContent = t.corpTitle;
+      document.getElementById('corp-1-title').textContent = t.corp1Title;
+      document.getElementById('corp-1-desc').textContent = t.corp1Desc;
+      document.getElementById('corp-2-title').textContent = t.corp2Title;
+      document.getElementById('corp-2-desc').textContent = t.corp2Desc;
+
+      document.getElementById('tech-kicker').textContent = t.techKicker;
+      document.getElementById('tech-title').textContent = t.techTitle;
+      document.getElementById('tech-1-title').textContent = t.tech1Title;
+      document.getElementById('tech-1-desc').textContent = t.tech1Desc;
+      document.getElementById('tech-2-title').textContent = t.tech2Title;
+      document.getElementById('tech-2-desc').textContent = t.tech2Desc;
+      document.getElementById('tech-3-title').textContent = t.tech3Title;
+      document.getElementById('tech-3-desc').textContent = t.tech3Desc;
+
+      document.getElementById('articles-kicker').textContent = t.articlesKicker;
+      document.getElementById('articles-title').textContent = t.articlesTitle;
+      document.getElementById('videos-kicker').textContent = t.videosKicker;
+      document.getElementById('videos-title').textContent = t.videosTitle;
+      document.getElementById('videos-empty').textContent = t.videosEmpty;
+      document.getElementById('contact-kicker').textContent = t.contactKicker;
+      document.getElementById('contact-title').textContent = t.contactTitle;
+      document.getElementById('contact-desc').textContent = t.contactDesc;
+      document.getElementById('contact-linkedin-btn').textContent = t.contactLinkedinBtn;
+      document.getElementById('contact-email-btn').textContent = t.contactEmailBtn;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      renderArticles();
+    }
+
+    function renderArticles() {
+      const grid = document.getElementById('articles-grid');
+      grid.innerHTML = ARTICLES.map((a, idx) => `
+        <article class="bg-surface border hairline rounded-xl p-6 flex flex-col justify-between card-hover cursor-pointer" onclick="openModal(${idx})">
+          <div>
+            <div class="flex items-center justify-between text-xs uppercase tracking-[0.15em] text-accent mb-3">
+              <span>${a.tag[currentLang]}</span>
+              <span class="text-muted">${a.date}</span>
+            </div>
+            <h3 class="font-serif-display text-2xl leading-snug mb-3">${a.title[currentLang]}</h3>
+            <p class="text-sm text-muted leading-relaxed mb-5">${a.excerpt[currentLang]}</p>
+          </div>
+          <span class="text-xs uppercase tracking-[0.16em] text-accent font-medium">${UI[currentLang].readMore}</span>
+        </article>
+      `).join('');
+    }
+
+    function openModal(idx) {
+      const a = ARTICLES[idx];
+      document.getElementById('modal-meta').textContent = `${a.tag[currentLang]} · ${a.date}`;
+      document.getElementById('modal-title').textContent = a.title[currentLang];
+      document.getElementById('modal-body').innerHTML = a.body[currentLang]
+        .split('\n\n')
+        .map(p => `<p>${p}</p>`)
+        .join('');
+      const modal = document.getElementById('article-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('article-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      document.getElementById('theme-icon').textContent = next === 'dark' ? '☀' : '☾';
+    }
+
+    setLang('tr');
   </script>
 </body>
 </html>
