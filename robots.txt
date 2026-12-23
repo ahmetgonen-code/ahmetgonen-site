@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ahmet-gonen.netlify.app/sitemap.xml

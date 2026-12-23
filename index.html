@@ -8,94 +8,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root[data-theme="dark"] {
-      --bg: #0a0a0c;
-      --surface: #121216;
-      --surface-hover: #18181d;
-      --text: #f3efe6;
-      --text-muted: #9e9a90;
-      --accent: #e4d7bc;
-      --accent-soft: rgba(228, 215, 188, 0.12);
-      --border: rgba(228, 215, 188, 0.14);
-      --btn-text: #0a0a0c;
-    }
-
-    :root[data-theme="light"] {
-      --bg: #f7f4ee;
-      --surface: #ffffff;
-      --surface-hover: #f0ebe1;
-      --text: #161618;
-      --text-muted: #5c5850;
-      --accent: #8c6d3b;
-      --accent-soft: rgba(140, 109, 59, 0.10);
-      --border: rgba(22, 22, 24, 0.12);
-      --btn-text: #f7f4ee;
-    }
-
-    html { scroll-behavior: smooth; }
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-    .font-serif-display { font-family: 'Cormorant Garamond', Georgia, serif; }
-    .text-accent { color: var(--accent); }
-    .text-muted { color: var(--text-muted); }
-    .bg-surface { background-color: var(--surface); }
-    .hairline { border-color: var(--border); }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: var(--btn-text);
-      transition: opacity 0.2s ease, transform 0.15s ease;
-    }
-    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--text);
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-    .btn-outline:hover {
-      background-color: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .lang-btn {
-      opacity: 0.55;
-      transition: opacity 0.2s ease, background-color 0.2s ease;
-    }
-    .lang-btn:hover { opacity: 0.9; }
-    .lang-btn.active {
-      opacity: 1;
-      background-color: var(--accent-soft);
-      box-shadow: inset 0 -2px 0 var(--accent);
-    }
-
-    .card-hover {
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-    }
-    .card-hover:hover {
-      background-color: var(--surface-hover);
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-  </style>
+  <link rel="stylesheet" href="tailwind.css" />
+  <link rel="stylesheet" href="custom.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ahmet Gönen – Kalite Kontrol, Değerleme &amp; Endüstriyel AI" />
+  <link rel="canonical" href="https://ahmet-gonen.netlify.app/">
+  <meta property="og:url" content="https://ahmet-gonen.netlify.app/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body class="antialiased selection:bg-[#e4d7bc]/30">
 
   <!-- Üst Menü (Header) -->
   <header class="sticky top-0 z-40 backdrop-blur-md border-b hairline" style="background-color: color-mix(in srgb, var(--bg) 88%, transparent);">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+    <div class="max-w-6xl mx-auto px-3 sm:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
       <a href="#top" class="flex items-center gap-3 shrink-0">
         <span class="w-8 h-8 border hairline flex items-center justify-center font-serif-display text-sm tracking-wider text-accent">AG</span>
-        <span class="font-serif-display text-lg tracking-wide">Ahmet Gönen</span>
+        <span class="site-name font-serif-display text-lg tracking-wide">Ahmet Gönen</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-xs uppercase tracking-[0.18em] text-muted">
+      <nav class="desktop-nav hidden lg:flex items-center gap-6 text-xs uppercase tracking-[0.18em] text-muted">
+        <a href="#about" id="nav-about" class="hover:text-accent transition-colors">Hakkımda</a>
         <a href="#corporate" id="nav-corporate" class="hover:text-accent transition-colors">Kurumsal</a>
         <a href="#tech" id="nav-tech" class="hover:text-accent transition-colors">Teknoloji &amp; Medya</a>
         <a href="#articles" id="nav-articles" class="hover:text-accent transition-colors">Makaleler</a>
@@ -142,12 +74,23 @@
           </button>
         </div>
 
+        <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menüyü aç" class="mobile-toggle lg:hidden w-9 h-9 border hairline rounded flex items-center justify-center text-accent">☰</button>
         <!-- Tema Değiştirici -->
         <button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Temayı değiştir" class="w-9 h-9 border hairline rounded flex items-center justify-center text-accent hover:bg-surface transition-colors">
           <span id="theme-icon" class="text-sm">☀</span>
         </button>
       </div>
     </div>
+    <nav id="mobile-nav" class="mobile-menu hidden lg:hidden border-t hairline px-5 py-4 text-sm bg-surface" aria-label="Mobil menü">
+      <div class="flex flex-col gap-4">
+        <a href="#about" id="mobile-about">Hakkımda</a>
+        <a href="#corporate" id="mobile-corporate">Kurumsal</a>
+        <a href="#tech" id="mobile-tech">Teknoloji &amp; Medya</a>
+        <a href="#articles" id="mobile-articles">Makaleler</a>
+        <a href="#videos" id="mobile-videos">Videolar</a>
+        <a href="#contact" id="mobile-contact">İletişim</a>
+      </div>
+    </nav>
   </header>
 
   <main id="top">
@@ -174,7 +117,7 @@
             <a id="cta-contact" href="#contact" class="btn-outline px-6 py-3.5 text-xs uppercase tracking-[0.16em] font-medium rounded inline-flex items-center justify-center">
               İLETİŞİME GEÇ
             </a>
-            <a id="cta-article" href="#articles" class="btn-outline px-6 py-3.5 text-xs uppercase tracking-[0.16em] font-medium rounded inline-flex items-center justify-center">
+            <a id="cta-article" href="articles/surdurulebilir-bir-gelecek-icin-yesil-enerji-tr.html" class="btn-outline px-6 py-3.5 text-xs uppercase tracking-[0.16em] font-medium rounded inline-flex items-center justify-center">
               SON MAKALEYİ OKU
             </a>
             <a id="cta-video" href="#videos" class="btn-outline px-6 py-3.5 text-xs uppercase tracking-[0.16em] font-medium rounded inline-flex items-center justify-center">
@@ -185,15 +128,15 @@
 
         <!-- Sağ Taraf: Banner Görseli -->
         <div class="lg:col-span-5 flex justify-center lg:justify-end">
-          <div class="relative w-full max-w-md aspect-[4/5] rounded-2xl overflow-hidden border hairline shadow-2xl bg-surface">
-            <img src="ahmet g.jpeg" alt="Ahmet Gönen" class="w-full h-full object-cover object-[78%_center] hover:scale-[1.02] transition-transform duration-700" />
+          <div id="portrait-frame" class="portrait-frame relative w-full max-w-md aspect-[4/5] rounded-2xl overflow-hidden border hairline shadow-2xl bg-surface">
+            <img src="ahmet-gonen.webp" width="1400" height="788" fetchpriority="high" alt="Ahmet Gönen" class="portrait-photo w-full h-full object-cover object-[78%_center]" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c]/40 via-transparent to-transparent pointer-events-none"></div>
           </div>
         </div>
       </div>
 
       <!-- Rakamlarla Özet -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 pt-12 border-t hairline">
+      <div class="grid grid-cols-1 min-[360px]:grid-cols-3 gap-5 md:gap-8 mt-16 pt-12 border-t hairline">
         <div>
           <div class="font-serif-display text-3xl sm:text-4xl text-accent">12+</div>
           <div id="stat-1" class="text-xs uppercase tracking-[0.14em] text-muted mt-1">Yıl Kalite Kontrol</div>
@@ -206,9 +149,23 @@
           <div class="font-serif-display text-3xl sm:text-4xl text-accent">3+</div>
           <div id="stat-3" class="text-xs uppercase tracking-[0.14em] text-muted mt-1">Yıl Endüstriyel AI</div>
         </div>
+
+      </div>
+    </section>
+
+    <!-- HAKKIMDA -->
+    <section id="about" aria-labelledby="about-title" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 border-b hairline">
+      <div class="about-layout">
         <div>
-          <div class="font-serif-display text-3xl sm:text-4xl text-accent">3</div>
-          <div id="stat-4" class="text-xs uppercase tracking-[0.14em] text-muted mt-1">Dil (TR · EN · 中文)</div>
+          <p id="about-kicker" class="text-xs uppercase tracking-[0.24em] text-accent mb-3">Beni Tanıyın</p>
+          <h2 id="about-title" class="font-serif-display text-3xl sm:text-4xl leading-snug">Teknolojiyle başlayan bir yolculuk</h2>
+        </div>
+        <div class="about-copy">
+          <p id="about-p1" class="text-base text-muted leading-relaxed">1988 yılında Mersin’in Silifke ilçesinde doğdum. İlkokul yıllarında MS-DOS ve Windows 95 ile tanışmam, teknolojiye duyduğum ilginin başlangıcı oldu. Bu merak, eğitim hayatımdan mesleki kariyerime kadar bana yön verdi.</p>
+          <p id="about-p2" class="text-base text-muted leading-relaxed">Mersin Atatürk Anadolu Teknik Lisesinde Bilgisayar Donanımı, Mersin Üniversitesinde Bilgisayar Teknolojileri ve Programlama alanında eğitim aldım. 2006 yılında Şişecam&#x27;da bilgi işlem, 2010 yılında ise Ağ Operasyon Merkezi stajımı gerçekleştirdim. Eğitim hayatıma Anadolu Üniversitesinde işletme alanında devam ettim.</p>
+          <p id="about-p3" class="text-base text-muted leading-relaxed">Bankacılık sektöründe dört yıllık gayrimenkul değerleme deneyimimin ardından Konya&#x27;dan Eskişehir&#x27;e taşınarak endüstriyel üretim alanında yeni bir kariyer yolculuğuna başladım. Bugün kalite kontrol alanındaki 12 yıllık saha deneyimimi endüstriyel yapay zekâ ve dijital teknolojilerle birleştiriyorum.</p>
+          <p id="about-p4" class="text-base text-muted leading-relaxed">İş hayatımın dışında karavanla yeni yerler keşfetmek, CrossFit yapmak, kitap okumak ve YouTube için içerik üretmekten keyif alıyorum.</p>
+          <p id="about-p5" class="text-base text-muted leading-relaxed">En büyük hedefim, bilgi ve deneyimlerimle geleceğe katkıda bulunmak, teknoloji aracılığıyla dünyada sürdürülebilir ve anlamlı bir iz bırakmak.</p>
         </div>
       </div>
     </section>
@@ -269,7 +226,7 @@
           <h2 id="articles-title" class="font-serif-display text-3xl sm:text-4xl">Makaleler</h2>
         </div>
       </div>
-      <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><a href="articles/surdurulebilir-bir-gelecek-icin-yesil-enerji-tr.html" class="bg-surface border hairline rounded-xl p-6 flex flex-col justify-between card-hover"><div><div class="flex items-center justify-between text-xs uppercase tracking-[0.15em] text-accent mb-3"><span>Sürdürülebilirlik</span><time class="text-muted" datetime="2026-12-23">2026-12-23</time></div><h3 class="font-serif-display text-2xl leading-snug mb-3">Sürdürülebilir Bir Gelecek İçin Yeşil Enerji</h3><p class="text-sm text-muted leading-relaxed mb-5">Enerji dönüşümünün başarısı yalnızca daha temiz elektrik üretmekle değil, enerjiyi daha akıllı ve verimli kullanmakla ölçülür.</p></div><span class="text-xs uppercase tracking-[0.16em] text-accent font-medium">Devamını Oku →</span></a><a href="articles/endustriyel-yapay-zeka-uretim-maliyet-tr.html" class="bg-surface border hairline rounded-xl p-6 flex flex-col justify-between card-hover"><div><div class="flex items-center justify-between text-xs uppercase tracking-[0.15em] text-accent mb-3"><span>Endüstriyel AI</span><time class="text-muted" datetime="2026-12-23">2026-12-23</time></div><h3 class="font-serif-display text-2xl leading-snug mb-3">Endüstriyel Yapay Zekânın Üretime ve Maliyete Etkisi: Verimlilik Nerede Başlar?</h3><p class="text-sm text-muted leading-relaxed mb-5">Yapay zekâ yatırımının başarısı, kullanılan modelin büyüklüğüyle değil; üretim, kalite ve maliyet üzerindeki kanıtlanabilir etkisiyle ölçülür.</p></div><span class="text-xs uppercase tracking-[0.16em] text-accent font-medium">Devamını Oku →</span></a><a href="articles/endustriyel-yapay-zeka-siber-guvenlik-tr.html" class="bg-surface border hairline rounded-xl p-6 flex flex-col justify-between card-hover"><div><div class="flex items-center justify-between text-xs uppercase tracking-[0.15em] text-accent mb-3"><span>Siber Güvenlik</span><time class="text-muted" datetime="2026-12-23">2026-12-23</time></div><h3 class="font-serif-display text-2xl leading-snug mb-3">Endüstriyel Yapay Zekâ ve Siber Güvenlik: Akıllı Fabrikanın Güvenli Temeli</h3><p class="text-sm text-muted leading-relaxed mb-5">Bir üretim sisteminin akıllı olması yeterli değildir. Verinin doğruluğu, sistemin sürekliliği ve insan güvenliği birlikte korunmalıdır.</p></div><span class="text-xs uppercase tracking-[0.16em] text-accent font-medium">Devamını Oku →</span></a><a href="articles/yapay-zeka-endustride-kullanim-alanlari-tr.html" class="bg-surface border hairline rounded-xl p-6 flex flex-col justify-between card-hover"><div><div class="flex items-center justify-between text-xs uppercase tracking-[0.15em] text-accent mb-3"><span>Endüstriyel AI</span><time class="text-muted" datetime="2026-12-23">2026-12-23</time></div><h3 class="font-serif-display text-2xl leading-snug mb-3">Yapay Zekânın Endüstride Kullanım Alanları: Fabrikanın Her Aşamasında Yeni Bir Bakış</h3><p class="text-sm text-muted leading-relaxed mb-5">Kalite kontrolden kestirimci bakıma, planlamadan enerji yönetimine kadar yapay zekâ nerelerde gerçek bir fayda sağlayabilir?</p></div><span class="text-xs uppercase tracking-[0.16em] text-accent font-medium">Devamını Oku →</span></a><a href="articles/gayrimenkul-degerleme-dikkat-edilmesi-gerekenler-tr.html" class="bg-surface border hairline rounded-xl p-6 flex flex-col justify-between card-hover"><div><div class="flex items-center justify-between text-xs uppercase tracking-[0.15em] text-accent mb-3"><span>Gayrimenkul Değerleme</span><time class="text-muted" datetime="2026-12-23">2026-12-23</time></div><h3 class="font-serif-display text-2xl leading-snug mb-3">Gayrimenkul Değerlemede En Çok Dikkat Edilmesi Gerekenler: Fiyatın Ötesinde Değer</h3><p class="text-sm text-muted leading-relaxed mb-5">Bir taşınmazın gerçekçi değerini belirlemek, ilan fiyatlarını karşılaştırmaktan çok daha fazlasıdır. Tapu, imar, fiziksel durum, piyasa kanıtı ve değerleme amacı birlikte ele alınmalıdır.</p></div><span class="text-xs uppercase tracking-[0.16em] text-accent font-medium">Devamını Oku →</span></a><a href="articles/buhardan-yapay-zekaya-tr.html" class="bg-surface border hairline rounded-xl p-6 flex flex-col justify-between card-hover"><div><div class="flex items-center justify-between text-xs uppercase tracking-[0.15em] text-accent mb-3"><span>Endüstriyel AI</span><time class="text-muted" datetime="2026-12-20">2026-12-20</time></div><h3 class="font-serif-display text-2xl leading-snug mb-3">Buhardan Yapay Zekâya: Endüstride Hızlanan Döngü</h3><p class="text-sm text-muted leading-relaxed mb-5">Her endüstriyel devrim bir öncekine göre daha hızlı geldi ve insanın yükünü hafifletti. Şimdi sırada, karar alma mekanizmalarımızı güçlendiren yapay zekâ var.</p></div><span class="text-xs uppercase tracking-[0.16em] text-accent font-medium">Devamını Oku →</span></a><a href="articles/uretim-hattinda-hata-onleme-tr.html" class="bg-surface border hairline rounded-xl p-6 flex flex-col justify-between card-hover"><div><div class="flex items-center justify-between text-xs uppercase tracking-[0.15em] text-accent mb-3"><span>Kalite Kontrol</span><time class="text-muted" datetime="2026-12-18">2026-12-18</time></div><h3 class="font-serif-display text-2xl leading-snug mb-3">Üretim Hattında Hata Önleme: Ölçümden Karar Destek Sistemlerine</h3><p class="text-sm text-muted leading-relaxed mb-5">Cam ambalaj üretiminde 12 yıllık saha tecrübesiyle veri okuma disiplininin kalite maliyetlerine etkisi.</p></div><span class="text-xs uppercase tracking-[0.16em] text-accent font-medium">Devamını Oku →</span></a></div>
     </section>
 
     <!-- VİDEOLAR -->
@@ -305,19 +262,17 @@
     © 2026 Ahmet Gönen
   </footer>
 
-  <!-- Makale Okuma Modal -->
-  <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onclick="if(event.target===this) closeModal()">
-    <div class="bg-surface border hairline max-w-2xl w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 sm:p-10 relative">
-      <button onclick="closeModal()" aria-label="Kapat" class="absolute top-5 right-5 w-9 h-9 border hairline rounded-full flex items-center justify-center text-muted hover:text-accent">✕</button>
-      <div id="modal-meta" class="text-xs uppercase tracking-[0.2em] text-accent mb-3"></div>
-      <h3 id="modal-title" class="font-serif-display text-3xl sm:text-4xl mb-6 leading-tight"></h3>
-      <div id="modal-body" class="text-sm sm:text-base text-muted leading-relaxed space-y-4"></div>
-    </div>
-  </div>
-
   <script>
     const UI = {
       tr: {
+        navAbout: "Hakkımda",
+        aboutKicker: "Beni Tanıyın",
+        aboutTitle: "Teknolojiyle başlayan bir yolculuk",
+        aboutP1: "1988 yılında Mersin’in Silifke ilçesinde doğdum. İlkokul yıllarında MS-DOS ve Windows 95 ile tanışmam, teknolojiye duyduğum ilginin başlangıcı oldu. Bu merak, eğitim hayatımdan mesleki kariyerime kadar bana yön verdi.",
+        aboutP2: "Mersin Atatürk Anadolu Teknik Lisesinde Bilgisayar Donanımı, Mersin Üniversitesinde Bilgisayar Teknolojileri ve Programlama alanında eğitim aldım. 2006 yılında Şişecam'da bilgi işlem, 2010 yılında ise Ağ Operasyon Merkezi stajımı gerçekleştirdim. Eğitim hayatıma Anadolu Üniversitesinde işletme alanında devam ettim.",
+        aboutP3: "Bankacılık sektöründe dört yıllık gayrimenkul değerleme deneyimimin ardından Konya'dan Eskişehir'e taşınarak endüstriyel üretim alanında yeni bir kariyer yolculuğuna başladım. Bugün kalite kontrol alanındaki 12 yıllık saha deneyimimi endüstriyel yapay zekâ ve dijital teknolojilerle birleştiriyorum.",
+        aboutP4: "İş hayatımın dışında karavanla yeni yerler keşfetmek, CrossFit yapmak, kitap okumak ve YouTube için içerik üretmekten keyif alıyorum.",
+        aboutP5: "En büyük hedefim, bilgi ve deneyimlerimle geleceğe katkıda bulunmak, teknoloji aracılığıyla dünyada sürdürülebilir ve anlamlı bir iz bırakmak.",
         navCorporate: "Kurumsal",
         navTech: "Teknoloji & Medya",
         navArticles: "Makaleler",
@@ -332,7 +287,7 @@
         stat1: "Yıl Kalite Kontrol",
         stat2: "Yıl Bankacılık Değerleme",
         stat3: "Yıl Endüstriyel AI",
-        stat4: "Dil (TR · EN · 中文)",
+
         corpKicker: "Saha & Kurumsal",
         corpTitle: "Profesyonel Geçmiş",
         corp1Title: "Endüstriyel Kalite Kontrol Prosesi",
@@ -360,6 +315,14 @@
         contactEmailBtn: "E-posta Gönder"
       },
       en: {
+        navAbout: "About",
+        aboutKicker: "Get to Know Me",
+        aboutTitle: "A journey that began with technology",
+        aboutP1: "I was born in 1988 in Silifke, Mersin. Discovering MS-DOS and Windows 95 in primary school ignited my interest in technology. That curiosity has guided me from my education through my professional career.",
+        aboutP2: "I studied computer hardware at Mersin Atatürk Anatolian Technical High School and computer technologies and programming at Mersin University. I completed an IT internship at Şişecam in 2006 and a Network Operations Center internship in 2010. I continued my education in business administration at Anadolu University.",
+        aboutP3: "After four years in real estate valuation in the banking sector, I moved from Konya to Eskişehir and began a new career in industrial manufacturing. Today I combine 12 years of hands-on quality control experience with industrial AI and digital technologies.",
+        aboutP4: "Outside work, I enjoy exploring new places by caravan, doing CrossFit, reading books and creating content for YouTube.",
+        aboutP5: "My greatest goal is to contribute to the future through my knowledge and experience and to leave a sustainable, meaningful mark on the world through technology.",
         navCorporate: "Corporate",
         navTech: "Tech & Media",
         navArticles: "Articles",
@@ -374,7 +337,7 @@
         stat1: "Years Quality Control",
         stat2: "Years Banking Valuation",
         stat3: "Years Industrial AI",
-        stat4: "Languages (TR · EN · 中文)",
+
         corpKicker: "Field & Corporate",
         corpTitle: "Professional Background",
         corp1Title: "Industrial Quality Control Process",
@@ -402,6 +365,14 @@
         contactEmailBtn: "Send Email"
       },
       zh: {
+        navAbout: "关于我",
+        aboutKicker: "认识我",
+        aboutTitle: "一段始于科技的旅程",
+        aboutP1: "我于1988年出生在土耳其梅尔辛省锡利夫凯。小学时接触MS-DOS和Windows 95，开启了我对科技的兴趣。这份好奇心贯穿了我的求学经历和职业生涯。",
+        aboutP2: "我在梅尔辛阿塔图尔克安纳托利亚技术高中学习计算机硬件，随后在梅尔辛大学学习计算机技术与编程。2006年，我在Şişecam完成信息技术实习；2010年，我在那里完成网络运营中心实习。之后，我在阿纳多卢大学继续学习工商管理。",
+        aboutP3: "在银行业从事四年房地产估值工作后，我从科尼亚搬到埃斯基谢希尔，开启了工业制造领域的新职业旅程。如今，我将十二年的质量控制一线经验与工业人工智能和数字技术相结合。",
+        aboutP4: "工作之外，我喜欢开房车探索新地方、进行CrossFit训练、阅读以及为YouTube创作内容。",
+        aboutP5: "我最大的目标是以自己的知识和经验为未来作出贡献，并通过科技在世界上留下可持续且有意义的印记。",
         navCorporate: "职业履历",
         navTech: "技术与媒体",
         navArticles: "文章",
@@ -416,7 +387,7 @@
         stat1: "年质量控制经验",
         stat2: "年银行评估经验",
         stat3: "年工业AI实践",
-        stat4: "种语言 (TR · EN · 中文)",
+
         corpKicker: "一线与职业",
         corpTitle: "专业背景",
         corp1Title: "工业质量控制流程",
@@ -445,59 +416,37 @@
       }
     };
 
-    const ARTICLES = [
-      {
-        date: "2026-12-20",
-        tag: { tr: "Endüstriyel AI", en: "Industrial AI", zh: "工业人工智能" },
-        title: {
-          tr: "Buhardan Yapay Zekâya: Endüstride Hızlanan Döngü",
-          en: "From Steam to AI: The Accelerating Cycle in Industry",
-          zh: "从蒸汽到人工智能：工业界加速演进的周期"
-        },
-        excerpt: {
-          tr: "Her endüstriyel devrim bir öncekine göre daha hızlı geldi ve insanın yükünü hafifletti. Şimdi sırada, karar alma mekanizmalarımızı güçlendiren yapay zekâ var.",
-          en: "Every industrial revolution arrived faster than the last and lightened human labor. Now, it is artificial intelligence's turn to strengthen our decision-making.",
-          zh: "每一次工业革命都比上一次来得更快，并减轻了人类的负担。如今，轮到人工智能来强化我们的决策能力。"
-        },
-        body: {
-          tr: "İnsanlık tarihinin üretim serüvenine baktığımızda en çarpıcı gerçek, değişimin kendisi değil, değişimin hızıdır. Birinci Endüstri Devrimi buhar gücüyle kas gücümüzün yerini aldığında, makinelerin hayatımıza girmesi ve fabrikaların standarda oturması on yıllar sürdü. İlk kez insan ve hayvan gücünün sınırlarını aştık; üretim atölyelerden çıkıp ölçeklenebilir bir düzene geçti. Bu süreç zordu ama işleri temelinden kolaylaştırdı ve bir sonraki sıçramanın zeminini çok daha hızlı hazırladı.\n\nİkinci Endüstri Devrimi elektrik ve seri üretim hatlarıyla geldiğinde geçiş süresi belirgin şekilde kısaldı. Bant sistemi sayesinde daha önce haftalar süren işler saatlere indi, maliyetler düştü ve kalite daha tutarlı hâle geldi. Ardından gelen Üçüncü Devrim, yani bilgisayarlar ve otomasyon, tekrar eden fiziksel ve hesaplama işlerini makinelerden ziyade yazılımlara devretti. Dikkat edin: Her bir aşama yalnızca işi kolaylaştırmakla kalmadı, aynı zamanda bir sonraki devrimin kapısını bir öncekinden çok daha erken açtı.\n\nBunun temel nedeni birikimli ilerlemedir. Buhar makinesi elektriğin, elektrik otomasyonun, otomasyon ise veri çağının altyapısını kurdu. Bugün veri üretmek, saklamak ve işlemek artık devasa yatırımlar değil, günlük operasyonun doğal bir parçası. Geçmişte nesiller boyu süren dönüşümlerin artık birkaç yıl içine sığmasının sebebi de tam olarak bu birikimdir; elimizdeki araçlar her yeni araç için bir kaldıraç görevi görüyor.\n\nBugün endüstride konuştuğumuz yapay zekâ, bu hızlanan döngünün en güncel ve en etkili halkası. Önceki devrimler ağırlıklı olarak kas gücümüzü ve tekrar eden işlemlerimizi kolaylaştırmıştı; yapay zekâ ise doğrudan analiz ve karar alma süreçlerimizi destekliyor. Makinelerdeki olağan dışı durumları arıza oluşmadan fark etmek, hatlardaki gizli darboğazları veriler üzerinden okumak ve kaynak planlamasını anlık verilere göre optimize etmek artık çok daha erişilebilir. Üstelik bu teknoloji, doğru kurgulandığında insanın yerini almak yerine sahadaki deneyimli çalışanın önünü açan güçlü bir yardımcıya dönüşüyor.\n\nSonuç olarak endüstriyel rekabet artık yalnızca daha büyük fabrikalara veya daha hızlı makinelere sahip olmakla ölçülmüyor. Asıl farkı, bu hızlanan döngüyü okuyup yapay zekâyı günlük iş akışlarına sade ve verimli biçimde entegre edebilenler yaratacak. Geçmişte buhara, elektriğe ve otomasyona direnenler geride kaldı; bugün ise veriyi doğru okuyan ve yapay zekâyla birlikte çalışmayı öğrenenler bir sonraki standardı belirliyor. Değişim her zamankinden hızlı geliyor ve biz artık izleyen değil, bu dönüşüme yön veren tarafta olmak zorundayız.",
-          en: "When we look at the history of production, the most striking truth is not change itself, but the speed of change. When the First Industrial Revolution replaced muscle power with steam, it took decades for machines to become standard in factories. For the first time, we broke past the limits of human and animal labor, moving production from small workshops into scalable systems. The transition was demanding, yet it fundamentally eased the workload and laid the groundwork for the next leap much faster.\n\nWhen the Second Industrial Revolution arrived with electricity and assembly lines, the transition window shortened noticeably. Tasks that once took weeks were reduced to hours, costs dropped, and consistency improved. Then came the Third Revolution—computers and automation—shifting repetitive physical and computational work to software. Notice the pattern: each stage not only made work easier, it also opened the door to the next revolution far earlier than the one before.\n\nThe reason behind this is cumulative progress. Steam built the foundation for electricity, electricity for automation, and automation for the data era. Today, generating, storing, and processing data is no longer a massive barrier, but a natural part of daily operations. That accumulation is precisely why transformations that once spanned generations now fit into just a few years; every tool we build acts as a lever for the next.\n\nThe artificial intelligence we discuss in industry today is the latest and most impactful link in this accelerating cycle. Previous revolutions mostly eased physical effort and repetitive tasks; AI directly supports our analysis and decision-making. Detecting machine anomalies before breakdowns occur, spotting hidden bottlenecks through data, and optimizing resource planning in real time have become far more accessible. When structured well, AI does not replace people—it becomes a capable assistant that amplifies experienced teams on the floor.\n\nUltimately, industrial competitiveness is no longer measured solely by larger factories or faster machines. The real edge will belong to those who read this accelerating cycle and integrate AI into daily workflows simply and effectively. In the past, those who resisted steam, electricity, and automation fell behind; today, those who read data accurately and learn to work alongside AI are setting the next standard. Change is arriving faster than ever, and we must be on the side that shapes it rather than merely watching.",
-          zh: "回顾人类生产史，最引人注目的事实并非变化本身，而是变化的速度。当第一次工业革命用蒸汽取代人力时，机器走进工厂并形成标准花了数十年时间。我们首次突破了人力和畜力的极限，使生产从小作坊走向规模化。这一过程虽然艰难，却从根本上减轻了工作负担，也为下一次飞跃更快地铺平了道路。\n\n当第二次工业革命伴随着电力和流水线到来时，过渡周期明显缩短。过去需要数周的工作被压缩到几个小时，成本下降，质量也更加稳定。随后到来的第三次工业革命——计算机与自动化——将重复性的体力劳动和计算工作交给了软件。可以看出，每一个阶段不仅让工作变得更轻松，也比上一阶段更早地推开了下一场革命的大门。\n\n这背后的核心原因在于累积式进步。蒸汽为电力奠定了基础，电力成就了自动化，而自动化开启了数据时代。如今，生成、存储和处理数据不再是高不可攀的门槛，而是日常运营的自然组成部分。正是这种积累，让过去跨越数代人的转型如今压缩在短短几年内完成；我们创造的每一种工具，都成为下一个工具的杠杆。\n\n今天我们在工业界谈论的人工智能，正是这一加速周期中最新且最具影响力的环节。以往的革命主要减轻了体力劳动和重复性操作，而人工智能则直接赋能我们的分析与决策过程。在故障发生前识别设备异常、通过数据发现隐藏的流程瓶颈、以及基于实时信息优化资源配置，如今都变得触手可及。只要架构得当，人工智能不会取代人类，而是成为放大一线经验的得力助手。\n\n归根结底，工业竞争力已不再仅仅取决于更大的工厂或更快的机器。真正的优势属于那些能够看懂这一加速周期，并将人工智能简洁高效地融入日常工作流程的人。过去，抗拒蒸汽、电力和自动化的人落在了后面；今天，能够准确解读数据并学会与人工智能协同工作的人，正在制定下一个行业标准。变化比以往任何时候都来得更快，我们必须站在塑造变革的一方，而不是旁观者。"
-        }
-      },
-      {
-        date: "2026-12-18",
-        tag: { tr: "Kalite Kontrol", en: "Quality Control", zh: "质量控制" },
-        title: {
-          tr: "Üretim Hattında Hata Önleme: Ölçümden Karar Destek Sistemlerine",
-          en: "Defect Prevention on the Line: From Measurement to Decision Support",
-          zh: "产线缺陷预防：从精密测量到智能决策支持"
-        },
-        excerpt: {
-          tr: "Cam ambalaj üretiminde 12 yıllık saha tecrübesiyle veri okuma disiplininin kalite maliyetlerine etkisi.",
-          en: "How disciplined data reading impacts quality costs, drawn from 12 years in glass packaging.",
-          zh: "基于12年玻璃包装行业一线经验，探讨数据解读纪律如何降低质量成本。"
-        },
-        body: {
-          tr: "Kalite kontrol sadece hatalı ürünü ayırmak değildir; hatanın tekrar etmesini önleyecek sinyali erken yakalamaktır.\n\n12 yıllık saha pratiğinde en büyük verimlilik artışı, ölçüm verilerini yapay zekâ destekli raporlama ve hızlı geri bildirim döngüleriyle birleştirdiğimizde ortaya çıkıyor.",
-          en: "Quality control is not just sorting out defective units; it is catching the signal early enough to prevent recurrence.\n\nAcross 12 years on the production floor, the biggest efficiency leap comes when measurement data is paired with AI-assisted reporting and fast feedback loops.",
-          zh: "质量控制不只是剔除不良品，更是提前捕捉异常信号以防止问题复发。\n\n在12年的现场实践中，将测量数据与AI辅助报告及快速反馈闭环相结合，带来了最大的效率跃升。"
-        }
-      }
-    ];
+    const ARTICLES = [{"slug": "surdurulebilir-bir-gelecek-icin-yesil-enerji", "date": "2026-12-23", "tag": {"tr": "Sürdürülebilirlik", "en": "Sustainability", "zh": "可持续发展"}, "title": {"tr": "Sürdürülebilir Bir Gelecek İçin Yeşil Enerji", "en": "Green Energy for a Sustainable Future", "zh": "迈向可持续未来的绿色能源"}, "excerpt": {"tr": "Enerji dönüşümünün başarısı yalnızca daha temiz elektrik üretmekle değil, enerjiyi daha akıllı ve verimli kullanmakla ölçülür.", "en": "The success of the energy transition is measured not only by cleaner electricity generation, but also by smarter, more efficient energy use.", "zh": "衡量能源转型的成效，不仅要看电力生产是否更清洁，还要看能源利用是否更智能、更高效。"}}, {"slug": "endustriyel-yapay-zeka-uretim-maliyet", "date": "2026-12-23", "tag": {"tr": "Endüstriyel AI", "en": "Industrial AI", "zh": "工业人工智能"}, "title": {"tr": "Endüstriyel Yapay Zekânın Üretime ve Maliyete Etkisi: Verimlilik Nerede Başlar?", "en": "Industrial AI and Its Impact on Production and Cost: Where Does Efficiency Begin?", "zh": "工业人工智能对生产与成本的影响：效率从哪里开始？"}, "excerpt": {"tr": "Yapay zekâ yatırımının başarısı, kullanılan modelin büyüklüğüyle değil; üretim, kalite ve maliyet üzerindeki kanıtlanabilir etkisiyle ölçülür.", "en": "The success of an AI investment is measured by its demonstrable impact on production, quality and cost, not by the size of the model.", "zh": "衡量人工智能投资的成功，不在于模型有多大，而在于它对生产、质量与成本产生了多少可验证的影响。"}}, {"slug": "endustriyel-yapay-zeka-siber-guvenlik", "date": "2026-12-23", "tag": {"tr": "Siber Güvenlik", "en": "Cybersecurity", "zh": "网络安全"}, "title": {"tr": "Endüstriyel Yapay Zekâ ve Siber Güvenlik: Akıllı Fabrikanın Güvenli Temeli", "en": "Industrial AI and Cybersecurity: The Secure Foundation of the Smart Factory", "zh": "工业人工智能与网络安全：智能工厂的安全基础"}, "excerpt": {"tr": "Bir üretim sisteminin akıllı olması yeterli değildir. Verinin doğruluğu, sistemin sürekliliği ve insan güvenliği birlikte korunmalıdır.", "en": "Intelligence alone is not enough for manufacturing systems. Data integrity, operational continuity and human safety must be protected together.", "zh": "生产系统仅仅具备智能还不够。数据完整性、运行连续性与人员安全必须得到共同保护。"}}, {"slug": "yapay-zeka-endustride-kullanim-alanlari", "date": "2026-12-23", "tag": {"tr": "Endüstriyel AI", "en": "Industrial AI", "zh": "工业人工智能"}, "title": {"tr": "Yapay Zekânın Endüstride Kullanım Alanları: Fabrikanın Her Aşamasında Yeni Bir Bakış", "en": "AI Applications in Industry: A New Perspective at Every Stage of the Factory", "zh": "人工智能在工业中的应用：贯穿工厂各环节的新视角"}, "excerpt": {"tr": "Kalite kontrolden kestirimci bakıma, planlamadan enerji yönetimine kadar yapay zekâ nerelerde gerçek bir fayda sağlayabilir?", "en": "Where can AI provide practical benefits, from quality control and predictive maintenance to planning and energy management?", "zh": "从质量控制、预测性维护到生产计划和能源管理，人工智能能够在哪些环节创造实际价值？"}}, {"slug": "gayrimenkul-degerleme-dikkat-edilmesi-gerekenler", "date": "2026-12-23", "tag": {"tr": "Gayrimenkul Değerleme", "en": "Real Estate Valuation", "zh": "房地产估值"}, "title": {"tr": "Gayrimenkul Değerlemede En Çok Dikkat Edilmesi Gerekenler: Fiyatın Ötesinde Değer", "en": "Key Considerations in Real Estate Valuation: Value Beyond Price", "zh": "房地产估值最需关注的要点：价格之外的价值"}, "excerpt": {"tr": "Bir taşınmazın gerçekçi değerini belirlemek, ilan fiyatlarını karşılaştırmaktan çok daha fazlasıdır. Tapu, imar, fiziksel durum, piyasa kanıtı ve değerleme amacı birlikte ele alınmalıdır.", "en": "A credible property valuation goes well beyond comparing asking prices. Legal title, planning status, physical condition, market evidence and valuation purpose must be considered together.", "zh": "科学合理的房地产估值远不止比较挂牌价格，还需要综合考察产权、规划条件、实体状况、市场证据与估值目的。"}}, {"date": "2026-12-20", "tag": {"tr": "Endüstriyel AI", "en": "Industrial AI", "zh": "工业人工智能"}, "title": {"tr": "Buhardan Yapay Zekâya: Endüstride Hızlanan Döngü", "en": "From Steam to AI: The Accelerating Cycle in Industry", "zh": "从蒸汽到人工智能：工业界加速演进的周期"}, "excerpt": {"tr": "Her endüstriyel devrim bir öncekine göre daha hızlı geldi ve insanın yükünü hafifletti. Şimdi sırada, karar alma mekanizmalarımızı güçlendiren yapay zekâ var.", "en": "Every industrial revolution arrived faster than the last and lightened human labor. Now, it is artificial intelligence's turn to strengthen our decision-making.", "zh": "每一次工业革命都比上一次来得更快，并减轻了人类的负担。如今，轮到人工智能来强化我们的决策能力。"}, "slug": "buhardan-yapay-zekaya"}, {"date": "2026-12-18", "tag": {"tr": "Kalite Kontrol", "en": "Quality Control", "zh": "质量控制"}, "title": {"tr": "Üretim Hattında Hata Önleme: Ölçümden Karar Destek Sistemlerine", "en": "Defect Prevention on the Line: From Measurement to Decision Support", "zh": "产线缺陷预防：从精密测量到智能决策支持"}, "excerpt": {"tr": "Cam ambalaj üretiminde 12 yıllık saha tecrübesiyle veri okuma disiplininin kalite maliyetlerine etkisi.", "en": "How disciplined data reading impacts quality costs, drawn from 12 years in glass packaging.", "zh": "基于12年玻璃包装行业一线经验，探讨数据解读纪律如何降低质量成本。"}, "slug": "uretim-hattinda-hata-onleme"}];
 
     let currentLang = 'tr';
 
     function setLang(lang) {
+      if (!UI[lang]) lang = 'tr';
       currentLang = lang;
+      try { localStorage.setItem('site-language', lang); } catch (_) {}
+      document.getElementById('cta-article').href = 'articles/' + ARTICLES[0].slug + '-' + lang + '.html';
+      const menuLabels = {tr:'Menüyü aç veya kapat', en:'Toggle menu', zh:'切换菜单'};
+      document.getElementById('menu-toggle').setAttribute('aria-label', menuLabels[lang]);
+      document.getElementById('theme-toggle').setAttribute('aria-label', {tr:'Temayı değiştir',en:'Toggle theme',zh:'切换主题'}[lang]);
       document.documentElement.lang = lang;
       const t = UI[lang];
 
+      document.getElementById('nav-about').textContent = t.navAbout;
+      document.getElementById('about-kicker').textContent = t.aboutKicker;
+      document.getElementById('about-title').textContent = t.aboutTitle;
+      document.getElementById('about-p1').textContent = t.aboutP1;
+      document.getElementById('about-p2').textContent = t.aboutP2;
+      document.getElementById('about-p3').textContent = t.aboutP3;
+      document.getElementById('about-p4').textContent = t.aboutP4;
+      document.getElementById('about-p5').textContent = t.aboutP5;
       document.getElementById('nav-corporate').textContent = t.navCorporate;
       document.getElementById('nav-tech').textContent = t.navTech;
       document.getElementById('nav-articles').textContent = t.navArticles;
       document.getElementById('nav-videos').textContent = t.navVideos;
       document.getElementById('nav-contact').textContent = t.navContact;
+      for (const key of ['About','Corporate','Tech','Articles','Videos','Contact']) {
+        document.getElementById('mobile-' + key.toLowerCase()).textContent = t['nav' + key];
+      }
 
       document.getElementById('hero-kicker').textContent = t.heroKicker;
       document.getElementById('hero-subtitle').textContent = t.heroSubtitle;
@@ -509,7 +458,6 @@
       document.getElementById('stat-1').textContent = t.stat1;
       document.getElementById('stat-2').textContent = t.stat2;
       document.getElementById('stat-3').textContent = t.stat3;
-      document.getElementById('stat-4').textContent = t.stat4;
 
       document.getElementById('corp-kicker').textContent = t.corpKicker;
       document.getElementById('corp-title').textContent = t.corpTitle;
@@ -540,6 +488,7 @@
 
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.lang === lang);
+        btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
       });
 
       renderArticles();
@@ -548,7 +497,7 @@
     function renderArticles() {
       const grid = document.getElementById('articles-grid');
       grid.innerHTML = ARTICLES.map((a, idx) => `
-        <article class="bg-surface border hairline rounded-xl p-6 flex flex-col justify-between card-hover cursor-pointer" onclick="openModal(${idx})">
+        <a class="bg-surface border hairline rounded-xl p-6 flex flex-col justify-between card-hover" href="articles/${a.slug}-${currentLang}.html">
           <div>
             <div class="flex items-center justify-between text-xs uppercase tracking-[0.15em] text-accent mb-3">
               <span>${a.tag[currentLang]}</span>
@@ -558,37 +507,54 @@
             <p class="text-sm text-muted leading-relaxed mb-5">${a.excerpt[currentLang]}</p>
           </div>
           <span class="text-xs uppercase tracking-[0.16em] text-accent font-medium">${UI[currentLang].readMore}</span>
-        </article>
+        </a>
       `).join('');
-    }
-
-    function openModal(idx) {
-      const a = ARTICLES[idx];
-      document.getElementById('modal-meta').textContent = `${a.tag[currentLang]} · ${a.date}`;
-      document.getElementById('modal-title').textContent = a.title[currentLang];
-      document.getElementById('modal-body').innerHTML = a.body[currentLang]
-        .split('\n\n')
-        .map(p => `<p>${p}</p>`)
-        .join('');
-      const modal = document.getElementById('article-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeModal() {
-      const modal = document.getElementById('article-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
     }
 
     function toggleTheme() {
       const html = document.documentElement;
       const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       html.setAttribute('data-theme', next);
+      try {localStorage.setItem('site-theme', next);} catch (_) {}
       document.getElementById('theme-icon').textContent = next === 'dark' ? '☀' : '☾';
     }
 
-    setLang('tr');
+    function setMenu(open) {
+      document.getElementById('mobile-nav').classList.toggle('hidden', !open);
+      const button = document.getElementById('menu-toggle');
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? '✕' : '☰';
+    }
+    document.getElementById('menu-toggle').addEventListener('click', () => setMenu(document.getElementById('menu-toggle').getAttribute('aria-expanded') !== 'true'));
+    document.querySelectorAll('#mobile-nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+    let savedLang = 'tr', savedTheme = 'dark';
+    try { savedLang = localStorage.getItem('site-language') || 'tr'; savedTheme = localStorage.getItem('site-theme') || 'dark'; } catch (_) {}
+    if (savedTheme === 'light') { document.documentElement.setAttribute('data-theme', 'light'); document.getElementById('theme-icon').textContent = '☾'; }
+    setLang(new URLSearchParams(location.search).get('lang') || savedLang);
+    // Subtle motion within the fixed portrait frame, only for mouse/trackpad.
+    const portrait = document.getElementById('portrait-frame');
+    const motionAllowed = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    function resetPortrait() {
+      portrait.classList.remove('portrait-active');
+      ['--rx','--ry','--dx','--dy'].forEach(key => portrait.style.removeProperty(key));
+    }
+    portrait.addEventListener('pointermove', event => {
+      if (!motionAllowed.matches || event.pointerType !== 'mouse') return;
+      const rect = portrait.getBoundingClientRect();
+      const x = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
+      const y = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
+      portrait.classList.add('portrait-active');
+      portrait.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg');
+      portrait.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg');
+      portrait.style.setProperty('--dx', (x * 8).toFixed(2) + 'px');
+      portrait.style.setProperty('--dy', (y * 6).toFixed(2) + 'px');
+    });
+    portrait.addEventListener('pointerleave', resetPortrait);
+    portrait.addEventListener('pointercancel', resetPortrait);
+    window.addEventListener('blur', resetPortrait);
+    motionAllowed.addEventListener('change', resetPortrait);
+
   </script>
 </body>
 </html>
