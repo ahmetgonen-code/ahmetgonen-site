@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人工智能时代，我们会失业吗？ | Ahmet Gönen</title>
+<meta name="description" content="两天各生产了1,000件T恤，为什么第二天多用了180米布？我想用一家服装厂的例子，谈谈提示词工程、现场经验和分析能力如何结合起来。">
+<meta property="og:type" content="article"><meta property="og:title" content="人工智能时代，我们会失业吗？"><meta property="og:description" content="两天各生产了1,000件T恤，为什么第二天多用了180米布？我想用一家服装厂的例子，谈谈提示词工程、现场经验和分析能力如何结合起来。"><meta property="article:published_time" content="2026-12-27">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tailwind.css"><link rel="stylesheet" href="../custom.css">
+<link rel="canonical" href="https://ahmetgonen.com/articles/yapay-zeka-caginda-issiz-mi-kalacagiz-zh.html"><meta property="og:url" content="https://ahmetgonen.com/articles/yapay-zeka-caginda-issiz-mi-kalacagiz-zh.html"><link rel="alternate" hreflang="tr" href="https://ahmetgonen.com/articles/yapay-zeka-caginda-issiz-mi-kalacagiz-tr.html"><link rel="alternate" hreflang="en" href="https://ahmetgonen.com/articles/yapay-zeka-caginda-issiz-mi-kalacagiz-en.html"><link rel="alternate" hreflang="zh" href="https://ahmetgonen.com/articles/yapay-zeka-caginda-issiz-mi-kalacagiz-zh.html"><link rel="alternate" hreflang="x-default" href="https://ahmetgonen.com/articles/yapay-zeka-caginda-issiz-mi-kalacagiz-tr.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://ahmetgonen.com/ahmet-gonen.webp"><meta property="og:image:alt" content="Ahmet Gönen"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="人工智能时代，我们会失业吗？"><meta name="twitter:description" content="两天各生产了1,000件T恤，为什么第二天多用了180米布？我想用一家服装厂的例子，谈谈提示词工程、现场经验和分析能力如何结合起来。"><meta name="twitter:image" content="https://ahmetgonen.com/ahmet-gonen.webp"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "人工智能时代，我们会失业吗？", "description": "两天各生产了1,000件T恤，为什么第二天多用了180米布？我想用一家服装厂的例子，谈谈提示词工程、现场经验和分析能力如何结合起来。", "datePublished": "2026-12-27", "author": {"@type": "Person", "@id": "https://ahmetgonen.com/#person", "name": "Ahmet Gönen", "url": "https://ahmetgonen.com/", "image": "https://ahmetgonen.com/ahmet-gonen.webp", "sameAs": ["https://www.linkedin.com/in/ahmet-g%C3%B6nen-1a188126g"], "knowsAbout": ["Industrial AI", "Quality control", "Real estate valuation", "Sustainable manufacturing"]}, "mainEntityOfPage": "https://ahmetgonen.com/articles/yapay-zeka-caginda-issiz-mi-kalacagiz-zh.html", "inLanguage": "zh", "url": "https://ahmetgonen.com/articles/yapay-zeka-caginda-issiz-mi-kalacagiz-zh.html", "image": "https://ahmetgonen.com/ahmet-gonen.webp"}</script></head>
+<body class="antialiased">
+<header class="border-b hairline"><div class="max-w-4xl mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+<a href="/zh/" class="flex items-center gap-3"><span class="w-8 h-8 border hairline flex items-center justify-center font-serif-display text-sm tracking-wider text-accent">AG</span><span class="font-serif-display text-lg">Ahmet Gönen</span></a>
+<div class="flex items-center gap-2 text-xs"><a href="yapay-zeka-caginda-issiz-mi-kalacagiz-tr.html" lang="tr" hreflang="tr" class="btn-outline rounded px-3 py-2 ">TR</a><a href="yapay-zeka-caginda-issiz-mi-kalacagiz-en.html" lang="en" hreflang="en" class="btn-outline rounded px-3 py-2 ">EN</a><a href="yapay-zeka-caginda-issiz-mi-kalacagiz-zh.html" lang="zh" hreflang="zh" class="btn-outline rounded px-3 py-2 font-semibold text-accent" aria-current="page">中文</a><button id="theme-toggle" class="btn-outline rounded w-9 h-9 text-accent" aria-label="切换主题">☀</button></div>
+</div></header>
+<main class="max-w-3xl mx-auto px-5 sm:px-8 py-12 sm:py-20">
+<a class="text-accent text-sm underline" href="/zh/#articles">← 返回文章</a>
+<article class="mt-8"><p class="text-xs uppercase tracking-[0.18em] text-accent mb-4">工业人工智能 · <time datetime="2026-12-27">2026-12-27</time></p>
+<h1 class="font-serif-display text-4xl sm:text-5xl leading-tight mb-6">人工智能时代，我们会失业吗？</h1>
+<p class="text-muted text-sm mb-8">Ahmet Gönen · 4 分钟阅读</p>
+<p class="text-lg text-accent leading-relaxed mb-8 border-b hairline pb-8">想象一下，你刚到一家工厂上班。原本需要花半年时间学习编制的报表，如今人工智能几秒钟就能生成。听起来是件好事。不过，我马上想到一个问题。那些本来会在做报表时发现的细微却重要的异常，你以后要到哪里去学着辨认？</p>
+<div class="article-copy essay text-base sm:text-lg leading-relaxed text-muted"><h2>我最担心的是年轻人迈出第一步的机会</h2>
+<p>我没法向大家保证谁都不会失业。有些工作将来确实用不了那么多人。如果过去需要三个人编制的报告，如今一个人就能完成，员工的处境取决于管理层接下来怎么做。团队会把省下的时间用来追查质量问题吗？还是等两个人离职后，就不再招聘新人？</p>
+<p>国际劳工组织2025年的研究估计，全球每四名劳动者中就有一人所从事的职业，其部分任务可能受到生成式人工智能的影响。不能据此推断四分之一的人会失业。研究人员认为，更可能出现的情况是工作内容发生变化。<a class="text-accent underline" href="#ref-1">[1]</a></p>
+<p>斯坦福大学的研究人员分析了截至2026年6月的美国工资发放记录。在受人工智能影响较大的职业中，22至25岁人群的就业人数，比假设其就业增长与受影响较小的同龄人保持同步时应达到的水平低了19%。差距主要来自招聘放缓。这个数字不能直接套用到土耳其的工厂。<a class="text-accent underline" href="#ref-2">[2]</a></p>
+<p>我想问的是，如果我们今天不再把能积累经验的工作交给年轻工程师，五年后要去哪里找经验丰富的工程师？</p>
+<h2>多用的180米布去了哪里？</h2>
+<p>假设有一家虚构的服装厂，叫作“İlmek 55”。星期一和星期二，我们每天各生产1,000件同款T恤。星期一用了1,260米布，星期二用了1,440米。这里的数字都是为说明问题而设定的。</p>
+<p>看着这两行数据，我可以问人工智能：“裁剪车间的损耗为什么增加了？”它可能列出排料方式、布料门幅等一长串原因。但这样提问，就等于事先把多用的180米布全部算成了损耗。</p>
+<p>我会先去裁剪车间，把两天的订单放在一起看。假设裁剪师傅这样告诉我。</p>
+<blockquote>“阿赫迈特，两天确实都裁了1,000件。可昨天裁剪台上大部分是M码，今天的订单大部分是XL码。”</blockquote>
+<p>现场经验有时就藏在这么一个小细节里。汇总报表上看起来一样的两笔订单，放到裁剪台上，差别就很明显了。</p>
+<h2>我会怎样写提示词？</h2>
+<blockquote>“两天使用的布料种类和门幅相同。M码每件计划用布1.20米，XL码1.50米。星期一生产800件M码和200件XL码，星期二生产200件M码和800件XL码。实际用布分别为1,260米和1,440米。请按尺码计算每天的计划用量，与实际用量对比，并说明仅凭这些数据还不能对损耗得出哪些结论。”</blockquote>
+<p>我自己也会拿笔算一遍。星期一M码需要960米，XL码需要300米，合计1,260米。星期二分别需要240米和1,200米，合计1,440米。</p>
+<p>多出来的180米找到了。星期二多做了600件XL码，同时少做了600件M码。每件相差30厘米，600 × 0.30 = 180米。</p>
+<p>我仍然不能断言完全没有损耗。计划用量里可能已经包含了允许的损耗。要了解实际损失，还得看裁剪后的边角料、可再利用的余料以及退回仓库的布料数量。</p>
+<p>既然自己就能算清楚，为什么还需要提示词工程师？想象一下，每天早上都要对几百种款式、几十种布料和几千笔订单做这样的分析。我会请系统的设计者拿一张缺少尺码明细的订单来测试。系统会提示数据缺失，还是会把猜测当成事实写进报表？在我看来，优秀的提示词工程师还会研究自己的指令在什么情况下可能产生错误的结果。</p>
+<h2>让老师傅和年轻工程师坐在一起</h2>
+<p>一项涉及5,172名客服人员的研究发现，有了人工智能辅助，他们平均每小时解决的问题数增加了15%，经验较少的员工获益更大。我们不能据此推算工厂的效率能提高多少，但它让我想到如何把师傅的经验传给新人。<a class="text-accent underline" href="#ref-3">[3]</a></p>
+<p>每次重大故障排除后，我想问老师傅一个问题。“大家看的是同一块屏幕，最先引起你注意的是什么？”随后，我会请年轻工程师借助人工智能为下一班写一份简短的案例记录。起初怀疑什么？哪个测量值误导了我们？最后是哪次对比让问题水落石出？再请师傅过目，补上遗漏的细节。</p>
+<p>如果下个月故障再次出现，就能衡量这份记录的价值了。诊断用了多少分钟？挽回了多少合格品？有多少不合格品流到了客户手中？</p>
+<h2>如果由我来招聘</h2>
+<p>我会把İlmek 55的两份生产日报交给应聘者，允许他们使用自己喜欢的任何人工智能工具。然后，请他们把目光从屏幕上移开，回答一个问题。</p>
+<blockquote>“要判断这个答案有没有错，你会先去工厂的哪个地方，找谁了解情况，测量什么？”</blockquote>
+<p>这就是我看重的分析判断能力。能写清提示词，听懂现场人员的话，了解数据的局限，还愿意跟踪解决方案的实际效果。具备这些能力的操作员、技术员和工程师，无论职务叫什么，我都非常珍惜。</p>
+<p>我无法保证每个人都能保住工作。但我相信，企业如何利用人工智能节省下来的时间，会影响它的未来。我愿意把其中一部分时间留给年轻员工和老师傅，让他们一起走上生产线。明天要提出好问题的人，今天应该有机会站在裁剪台旁向师傅学习。</p><h2>参考资料</h2><p id="ref-1">[1] <a class="text-accent underline" target="_blank" rel="noopener noreferrer" href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">ILO · Generative AI and Jobs: A Refined Global Index of Occupational Exposure (2025)</a></p><p id="ref-2">[2] <a class="text-accent underline" target="_blank" rel="noopener noreferrer" href="https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf">Brynjolfsson, Chandar & Chen · Canaries in the Coal Mine? (2026, PDF)</a></p><p id="ref-3">[3] <a class="text-accent underline" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1093/qje/qjae044">Brynjolfsson, Li & Raymond · Generative AI at Work (2025)</a></p></div><div class="launch-row article-launch"><b>INDUSTRY 5.5</b><a class="launch-industry" href="/industry-5-5/?lang=zh">打开模拟器 <span aria-hidden="true">↗</span></a></div></article>
+<aside class="mt-12 pt-8 border-t hairline"><h2 class="font-serif-display text-2xl mb-4">相关文章</h2><div class="flex flex-col gap-4"><a class="text-accent underline" href="industry-5-5-vizyonu-zh.html">INDUSTRY 5.5：以人工智能设计未来的生产系统</a><a href="yapay-zeka-endustride-kullanim-alanlari-zh.html" class="text-accent underline">人工智能在工业中的应用：贯穿工厂各环节的新视角</a><a href="buhardan-yapay-zekaya-zh.html" class="text-accent underline">从蒸汽到人工智能：工业界加速演进的周期</a></div></aside>
+</main><footer class="border-t hairline py-8 text-center text-xs text-muted">© 2026 Ahmet Gönen</footer>
+<script>const el=document.documentElement,b=document.getElementById('theme-toggle');function setTheme(t){el.setAttribute('data-theme',t);b.textContent=t==='dark'?'☀':'☾';try{localStorage.setItem('site-theme',t)}catch(_){}}try{setTheme(localStorage.getItem('site-theme')||'dark')}catch(_){}b.addEventListener('click',()=>setTheme(el.getAttribute('data-theme')==='dark'?'light':'dark'));</script>
+
+  <details class="site-music" id="site-music" data-play="播放" data-pause="暂停" data-error="无法播放音乐，请重试。" hidden>
+    <summary>♫ <span>音乐</span></summary>
+    <div class="music-controls">
+      <div class="music-track">Elegant Innovation</div>
+      <button type="button" id="music-play" aria-pressed="false">播放</button>
+      <label for="music-volume">音量 <output id="music-level" for="music-volume">5%</output></label>
+      <input id="music-volume" type="range" min="0" max="100" step="1" value="5">
+      <div id="music-status" role="status"></div>
+    </div>
+    <audio id="music-audio" src="/assets/elegant-innovation.mp3" preload="none" loop></audio>
+  </details>
+  <script src="/music.js" defer></script>
+</body></html>
